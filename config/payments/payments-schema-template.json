@@ -1,0 +1,20 @@
+{
+  "schemaName": "payments",
+  "dimensionFieldSpecs": [
+    { "name": "payment_id", "dataType": "INT" },
+    { "name": "account_id", "dataType": "INT" },
+    { "name": "method", "dataType": "STRING" },
+    { "name": "status", "dataType": "STRING" }
+  ],
+  "metricFieldSpecs": [
+    { "name": "amount", "dataType": "DOUBLE" }
+  ],
+  "dateTimeFieldSpecs": [
+    {
+      "name": "created_at",
+      "dataType": "TIMESTAMP",
+      "format": "1:MILLISECONDS:EPOCH",
+      "granularity": "1:MILLISECONDS"
+    }
+  ]
+}

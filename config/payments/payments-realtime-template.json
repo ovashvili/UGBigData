@@ -1,0 +1,29 @@
+{
+  "tableName": "payments",
+  "tableType": "REALTIME",
+
+  "segmentsConfig": {
+    "schemaName": "payments",
+    "timeColumnName": "created_at",
+    "timeType": "MILLISECONDS",
+    "replicasPerPartition": "1"
+  },
+
+  "tableIndexConfig": {
+    "loadMode": "MMAP",
+    "invertedIndexColumns": ["status", "method"],
+    "sortedColumn": ["created_at"],
+
+    "streamConfigs": {
+      "streamType": "kafka",
+      "stream.kafka.topic.name": "pg.public.payments",
+      "stream.kafka.broker.list": "bigdataexam-kafka:29092",
+      "stream.kafka.consumer.type": "lowlevel",
+      "stream.kafka.consumer.prop.auto.offset.reset": "smallest",
+      "stream.kafka.decoder.class.name": "org.apache.pinot.plugin.stream.kafka.KafkaJSONMessageDecoder"
+    }
+  },
+
+  "tenants": {},
+  "metadata": {}
+}
