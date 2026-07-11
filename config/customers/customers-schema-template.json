@@ -1,18 +1,20 @@
 {
   "schemaName": "customers",
+  "primaryKeyColumns": ["customer_id"],
   "dimensionFieldSpecs": [
     { "name": "customer_id", "dataType": "INT" },
     { "name": "full_name", "dataType": "STRING" },
     { "name": "country", "dataType": "STRING" },
     { "name": "city", "dataType": "STRING" },
     { "name": "segment", "dataType": "STRING" },
-    { "name": "status", "dataType": "STRING" }
+    { "name": "status", "dataType": "STRING" },
+    { "name": "__deleted", "dataType": "STRING" }
   ],
   "dateTimeFieldSpecs": [
     {
       "name": "created_at",
-      "dataType": "TIMESTAMP",
-      "format": "1:MILLISECONDS:EPOCH",
+      "dataType": "LONG",
+      "format": "1:MICROSECONDS:EPOCH",
       "granularity": "1:MILLISECONDS"
     }
   ]

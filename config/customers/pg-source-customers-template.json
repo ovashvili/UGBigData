@@ -13,14 +13,19 @@
     "topic.prefix": "pg",
     "plugin.name": "pgoutput",
 
-    "publication.name": "PUT_PUBLICATION_NAME_HERE",
+    "publication.name": "customers_pub",
     "table.include.list": "public.customers",
 
-    "slot.name": "PUT_REPLICATION_SLOT_NAME_HERE",
+    "slot.name": "customers_slot",
     "snapshot.mode": "initial",
 
     "heartbeat.interval.ms": "5000",
     "heartbeat.action.query": "INSERT INTO debezium_info.heartbeat(ts) VALUES (now());",
+
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
 
     "transforms": "unwrap",
     "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
